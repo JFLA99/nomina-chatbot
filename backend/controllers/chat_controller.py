@@ -2,6 +2,7 @@ from fastapi import HTTPException
 from typing import List
 from ..schemas import ChatRequest
 from openai import OpenAI
+from .web_search_agent import search_gov_co_info
 
 
 def build_openai_messages(request: ChatRequest, system_prompt: str) -> List[dict]:
@@ -27,7 +28,48 @@ def create_chat_response(client: OpenAI, request: ChatRequest, system_prompt: st
             temperature=0.3,
             max_tokens=600,
         )
-        return response.choices[0].message.content
+        content = response.choices[0].message.content
+
+        # Verificar si la respuesta indica falta de información
+        if _needs_web_search(content):
+            try:
+                # Ejecutar búsqueda web en dominios .gov.co
+                search_query = _extract_search_query(request.messages[-1].content)
+                search_results = search_gov_co_info(search_query)
+
+                if search_results:
+                    content += "\n\nInformación adicional de fuentes oficiales (.gov.co):\n" + search_results
+            except Exception as e:
+                content += f"\n\nNota: Error en búsqueda web: {str(e)}"
+
+        return content
 
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Error al llamar a OpenAI: {str(e)}")
+
+
+def _needs_web_search(response_content: str) -> bool:
+    """Determina si la respuesta indica necesidad de búsqueda web."""
+    indicators = [
+        "no tengo información",
+        "no puedo encontrar",
+        "no está en mi base de conocimientos",
+        "no tengo datos",
+        "no encuentro información",
+        "fuentes oficiales",
+        "sitio web oficial",
+        "fuera de mi alcance",
+        "fuera de alcance",
+        "esta consulta está fuera",
+        "no puedo ayudarte con",
+        "no está relacionado con",
+        "no manejo ese tema"
+    ]
+    return any(indicator.lower() in response_content.lower() for indicator in indicators)
+
+
+def _extract_search_query(last_user_message: str) -> str:
+    """Extrae una consulta de búsqueda del último mensaje del usuario."""
+    # Para consultas complejas, usar el mensaje completo
+    # Para consultas simples, podría resumir, pero por ahora usamos el mensaje completo
+    return last_user_message

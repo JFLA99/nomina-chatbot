@@ -1,6 +1,6 @@
 # NóminaBot 🤖
 
-Chatbot informativo de FAQs para el área de **Nómina y Contratación**, construido con FastAPI + OpenAI (gpt-4o-mini).
+Chatbot informativo de FAQs para el área de **Nómina y Contratación**, construido con FastAPI + OpenAI (gpt-4o-mini). Incluye búsqueda automática de información oficial en sitios gubernamentales colombianos (.gov.co).
 
 ---
 
@@ -16,6 +16,8 @@ backend/main.py  (FastAPI)
   OpenAI API  (gpt-4o-mini)
        │
   data/FAQ_Chatbot_Nomina_IA.xlsx  ← base de conocimiento
+       │
+       └─ Búsqueda web automática en .gov.co cuando no hay info en FAQs
 ```
 
 ---
@@ -30,7 +32,8 @@ nomina-chatbot/
 │   │   └── chat_router.py      # Definición de rutas y endpoints
 │   ├── controllers/
 │   │   ├── chat_controller.py  # Lógica de chat y llamadas a OpenAI
-│   │   └── faq_controller.py   # Carga y normalización del banco de FAQs
+│   │   ├── faq_controller.py   # Carga y normalización del banco de FAQs
+│   │   └── web_search_agent.py # Búsqueda automática en sitios .gov.co
 │   ├── schemas.py             # Modelos Pydantic para request/response
 │   ├── requirements.txt       # Dependencias Python
 │   ├── .env                   # Variables de entorno locales (no versionar)
@@ -72,6 +75,14 @@ OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```bash
 pip install -r requirements.txt
 ```
+
+**Dependencias principales:**
+- `fastapi` + `uvicorn`: Framework web y servidor ASGI
+- `openai`: SDK para llamadas a la API de OpenAI
+- `pandas` + `openpyxl`: Procesamiento del Excel con FAQs
+- `langchain` + `langchain-openai` + `langchain-community`: Búsqueda web automática en .gov.co
+- `pydantic`: Validación de datos y modelos
+- `python-dotenv`: Gestión de variables de entorno
 
 > Recomendado: usar un entorno virtual
 > ```bash
@@ -140,6 +151,37 @@ POST /chat
 ```json
 {
   "reply": "Puedes consultar tus colillas en MiNómina > Mis Comprobantes > Descarga...\n📁 Fuente: FAQ 'Nómina y Pagos'",
+  "model_used": "gpt-4o-mini"
+}
+```
+
+---
+
+## 🚀 Características principales
+
+### Búsqueda automática en fuentes oficiales
+Cuando el chatbot no encuentra información suficiente en su base de FAQs, automáticamente busca información relevante en sitios web gubernamentales colombianos (.gov.co):
+
+- **Dominios soportados**: minsalud.gov.co, mintrabajo.gov.co, dian.gov.co, supersalud.gov.co, icbf.gov.co, prosperidadsocial.gov.co, entre otros
+- **Activación automática**: Se activa cuando la respuesta del modelo indica falta de información
+- **Resumen inteligente**: Usa GPT-4o-mini para extraer y resumir la información más relevante
+- **Transparencia**: Las respuestas incluyen mención clara cuando provienen de fuentes web oficiales
+
+### Ejemplo con búsqueda web
+
+```json
+POST /chat
+{
+  "messages": [
+    { "role": "user", "content": "¿Cuáles son los requisitos para acceder a la pensión de vejez?" }
+  ],
+  "model": "gpt-4o-mini"
+}
+```
+
+```json
+{
+  "reply": "No tengo información específica sobre este tema en mi base de conocimientos.\n\nInformación adicional de fuentes oficiales (.gov.co):\nSegún el Ministerio de Trabajo, los requisitos para acceder a la pensión de vejez incluyen tener 57 años (mujeres) o 62 años (hombres), haber cotizado al menos 1.300 semanas, y cumplir con los demás requisitos establecidos en la ley...",
   "model_used": "gpt-4o-mini"
 }
 ```
