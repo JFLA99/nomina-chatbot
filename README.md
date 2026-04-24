@@ -50,7 +50,7 @@ nomina-chatbot/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/nomina-chatbot.git
+git clone https://github.com/JFLA99/nomina-chatbot.git
 cd nomina-chatbot
 ```
 
@@ -164,8 +164,4 @@ Las FAQs se cargan con `pandas`, se normalizan (columnas, strings vacíos) y se 
 
 ---
 
-## Entrega
 
-Repositorio privado en GitHub con acceso para:
-- dfragua@celerix.com
-- operilla@celerix.com

@@ -25,4 +25,4 @@ def get_categories():
 @router.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
     reply = create_chat_response(client, request, SYSTEM_PROMPT)
-    return ChatResponse(reply=reply, model_used=request.model)
+    return ChatResponse(reply=reply, used_model=request.model)
