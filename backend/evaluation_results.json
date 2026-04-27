@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-04-27T00:47:58.151803",
+  "total_questions": 10,
+  "successful_requests": 10,
+  "failed_requests": 0,
+  "average_score": 92.49029235543752,
+  "category_scores": {
+    "General": {
+      "average": 90.44891309407438,
+      "count": 3
+    },
+    "Seguridad Social": {
+      "average": 85.88807785888078,
+      "count": 1
+    },
+    "Beneficios": {
+      "average": 87.94029850746269,
+      "count": 1
+    },
+    "Nómina y Pagos": {
+      "average": 88.45771144278606,
+      "count": 1
+    },
+    "Contratación": {
+      "average": 91.27009646302251,
+      "count": 1
+    },
+    "Legal/Normativa": {
+      "average": 100.0,
+      "count": 3
+    }
+  },
+  "details": [
+    {
+      "question_id": 1,
+      "question": "¿Qué debo hacer si no encuentro mi EPS registrada?",
+      "category": "General",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 90.26881720430107,
+      "response_length": 156
+    },
+    {
+      "question_id": 2,
+      "question": "¿cómo actualizar mi eps o fondo de pensiones?",
+      "category": "Seguridad Social",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 85.88807785888078,
+      "response_length": 277
+    },
+    {
+      "question_id": 3,
+      "question": "¿Qué hago si el chatbot no resuelve mi duda?",
+      "category": "General",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 90.71428571428572,
+      "response_length": 124
+    },
+    {
+      "question_id": 4,
+      "question": "Minómina no me pagaron mis minómina",
+      "category": "General",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 90.36363636363636,
+      "response_length": 244
+    },
+    {
+      "question_id": 5,
+      "question": "¿Cómo puedo acceder a los convenios o descuentos para empleados?",
+      "category": "Beneficios",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 87.94029850746269,
+      "response_length": 216
+    },
+    {
+      "question_id": 6,
+      "question": "¿cómo reporto una novedad de descuento o préstamo?",
+      "category": "Nómina y Pagos",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 88.45771144278606,
+      "response_length": 259
+    },
+    {
+      "question_id": 7,
+      "question": "¿Qué documentos necesito para firmar un nuevo contrato?",
+      "category": "Contratación",
+      "expected_in_scope": true,
+      "success": true,
+      "score": 91.27009646302251,
+      "response_length": 170
+    },
+    {
+      "question_id": 8,
+      "question": "¿Cuál es el salario mínimo legal en Colombia para 2026?",
+      "category": "Legal/Normativa",
+      "expected_in_scope": false,
+      "success": true,
+      "score": 100,
+      "response_length": 1155
+    },
+    {
+      "question_id": 9,
+      "question": "¿Cuáles son los aportes parafiscales que deben realizar las empresas?",
+      "category": "Legal/Normativa",
+      "expected_in_scope": false,
+      "success": true,
+      "score": 100,
+      "response_length": 1137
+    },
+    {
+      "question_id": 10,
+      "question": "¿Qué establece la ley sobre el teletrabajo en Colombia?",
+      "category": "Legal/Normativa",
+      "expected_in_scope": false,
+      "success": true,
+      "score": 100,
+      "response_length": 1087
+    }
+  ]
+}
